@@ -1,13 +1,19 @@
-import {LayoutDashboard, Gift, History, LogOut} from 'lucide-react';
+import { LayoutDashboard, Gift, History, LogOut } from 'lucide-react';
+import { useLocation } from 'wouter';
 
-export function Layout({children}: {children: React.ReactNode}) {
+export function Layout({ children }: { children: React.ReactNode }) {
   const points = 2500;
-
+  const [, navigate] = useLocation();
   const navItems = [
-    {href: '/', label: 'Home', icon: LayoutDashboard},
-    {href: '/rewards', label: 'Browse Rewards', icon: Gift},
-    {href: '/history', label: 'Redemption History', icon: History},
+    { href: '/', label: 'Home', icon: LayoutDashboard },
+    { href: '/rewards', label: 'Browse Rewards', icon: Gift },
+    { href: '/history', label: 'Redemption History', icon: History },
   ];
+
+  const logoutHandler = () => {
+    localStorage.removeItem('thanxrewards_token');
+    navigate('/login');
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 flex font-sans">
@@ -18,24 +24,15 @@ export function Layout({children}: {children: React.ReactNode}) {
             <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-lg">
               T
             </div>
-            <span className="font-bold text-xl tracking-tight text-gray-900">
-              THANX Rewards
-            </span>
+            <span className="font-bold text-xl tracking-tight text-gray-900">THANX Rewards</span>
           </div>
 
           <div className="mb-8 p-4 rounded-2xl bg-blue-50 border border-blue-100">
-            <p className="text-sm text-gray-600 mb-1 font-medium">
-              Your Balance
-            </p>
-            <p
-              className="text-3xl font-bold text-blue-600"
-              data-testid="text-balance-sidebar"
-            >
+            <p className="text-sm text-gray-600 mb-1 font-medium">Your Balance</p>
+            <p className="text-3xl font-bold text-blue-600" data-testid="text-balance-sidebar">
               {points.toLocaleString()}
             </p>
-            <p className="text-xs text-blue-600/70 font-medium mt-1">
-              Points available
-            </p>
+            <p className="text-xs text-blue-600/70 font-medium mt-1">Points available</p>
           </div>
         </div>
 
@@ -55,7 +52,10 @@ export function Layout({children}: {children: React.ReactNode}) {
         </nav>
 
         <div className="p-4 border-t border-gray-200 mt-auto">
-          <button className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors w-full">
+          <button
+            onClick={logoutHandler}
+            className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors w-full"
+          >
             <LogOut className="w-5 h-5" />
             Sign Out
           </button>
@@ -63,9 +63,7 @@ export function Layout({children}: {children: React.ReactNode}) {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-64 p-8 max-w-7xl mx-auto w-full">
-        {children}
-      </main>
+      <main className="flex-1 md:ml-64 p-8 max-w-7xl mx-auto w-full">{children}</main>
     </div>
   );
 }
