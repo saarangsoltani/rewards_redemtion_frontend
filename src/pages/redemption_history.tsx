@@ -1,3 +1,3 @@
 export default () => {
-  return <h1>To be implemented</h1>;
+  return <h1>Redemption history wll come here</h1>;
 };

@@ -1,9 +1,12 @@
 import { LayoutDashboard, Gift, History, LogOut } from 'lucide-react';
-import { useLocation } from 'wouter';
+import { useLocation, Link } from 'wouter';
+import { useAppStore } from '../store/appStore';
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const points = 2500;
   const [, navigate] = useLocation();
+  const user = useAppStore((state) => state.user);
+  const clearSession = useAppStore((state) => state.clearSession);
+
   const navItems = [
     { href: '/', label: 'Home', icon: LayoutDashboard },
     { href: '/rewards', label: 'Browse Rewards', icon: Gift },
@@ -11,7 +14,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   const logoutHandler = () => {
-    localStorage.removeItem('thanxrewards_token');
+    clearSession();
     navigate('/login');
   };
 
@@ -27,10 +30,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <span className="font-bold text-xl tracking-tight text-gray-900">THANX Rewards</span>
           </div>
 
-          <div className="mb-8 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+          <div className="mb-8 p-4 rounded-2xl bg-blue-50 border border-blue-100 text-center">
             <p className="text-sm text-gray-600 mb-1 font-medium">Your Balance</p>
             <p className="text-3xl font-bold text-blue-600" data-testid="text-balance-sidebar">
-              {points.toLocaleString()}
+              {user?.rewards_points_balance.toLocaleString()}
             </p>
             <p className="text-xs text-blue-600/70 font-medium mt-1">Points available</p>
           </div>
@@ -39,14 +42,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <nav className="flex-1 px-4 space-y-1">
           {navItems.map((item) => {
             return (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium group text-gray-600 hover:bg-gray-100 hover:text-gray-900"
               >
                 <item.icon className="w-5 h-5 transition-colors text-gray-700" />
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>

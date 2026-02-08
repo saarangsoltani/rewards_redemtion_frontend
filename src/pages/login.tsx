@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { authService, type AuthResponse } from '../services/authService';
 import { Spinner } from '../components/spinner';
+import { useAppStore } from '../store/appStore';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -9,6 +10,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [, navigate] = useLocation();
+  const setUser = useAppStore((state) => state.setUser);
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -18,6 +20,7 @@ const Login = () => {
       const response: AuthResponse = await authService.login({ email, password });
       if (response.token) {
         localStorage.setItem('thanxrewards_token', response.token);
+        setUser(response.user);
       }
       navigate('/');
     } catch (err) {
@@ -36,7 +39,7 @@ const Login = () => {
             <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-xl">
               T
             </div>
-            <span className="font-bold text-2xl tracking-tight text-gray-900">THANXRewards</span>
+            <span className="font-bold text-2xl tracking-tight text-gray-900">THANX Rewards</span>
           </div>
 
           <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">Welcome back</h2>
