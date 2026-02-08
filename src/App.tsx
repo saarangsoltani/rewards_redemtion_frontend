@@ -1,9 +1,9 @@
 import { Switch, Route } from 'wouter';
-import Home from './pages/home';
-import HistoryPage from './pages/redemption_history';
-import RewardsPage from './pages/browse_rewards';
-import Login from './pages/login';
-import { Layout } from './components/layout';
+import Home from '@/pages/home';
+import HistoryPage from '@/pages/redemption_history';
+import RewardsPage from '@/pages/browse_rewards';
+import Login from '@/pages/login';
+import Layout from '@/components/layout';
 import './App.css';
 
 function App() {

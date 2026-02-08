@@ -1,10 +1,9 @@
-// src/components/Spinner.tsx
-interface SpinnerProps {
+type SpinnerProps = {
   size?: 'sm' | 'md' | 'lg';
   centered?: boolean;
-}
+};
 
-export function Spinner({ size = 'md', centered = false }: SpinnerProps) {
+export default function Spinner({ size = 'md', centered = false }: SpinnerProps) {
   const sizeClasses = {
     sm: 'h-4 w-4 border-2',
     md: 'h-8 w-8 border-4',

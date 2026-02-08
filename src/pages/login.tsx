@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useLocation } from 'wouter';
-import { authService, type AuthResponse } from '../services/authService';
-import { Spinner } from '../components/spinner';
-import { useAppStore } from '../store/appStore';
+import { authService, type AuthResponse } from '@/services/authService';
+import Spinner from '@/components/spinner';
+import { useAppStore } from '@/store/appStore';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -32,28 +32,28 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <div className="w-10 h-10 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-xl">
+        <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-lg">
+          <div className="mb-8 flex items-center justify-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500 text-xl font-bold text-white">
               T
             </div>
-            <span className="font-bold text-2xl tracking-tight text-gray-900">THANX Rewards</span>
+            <span className="text-2xl font-bold tracking-tight text-gray-900">THANX Rewards</span>
           </div>
 
-          <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">Welcome back</h2>
-          <p className="text-gray-600 text-center mb-6">Sign in to your account</p>
+          <h2 className="mb-2 text-center text-2xl font-bold text-gray-900">Welcome back</h2>
+          <p className="mb-6 text-center text-gray-600">Sign in to your account</p>
 
           {error && (
-            <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200">
-              <p className="text-sm text-red-600 text-center">{error}</p>
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3">
+              <p className="text-center text-sm text-red-600">{error}</p>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-700">
                 Email
               </label>
               <input
@@ -62,13 +62,13 @@ const Login = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-700">
                 Password
               </label>
               <input
@@ -77,7 +77,7 @@ const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 placeholder="••••••••"
               />
             </div>
@@ -86,14 +86,14 @@ const Login = () => {
             ) : (
               <button
                 type="submit"
-                className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 transition-colors"
+                className="w-full rounded-lg bg-blue-500 py-3 font-semibold text-white transition-colors hover:bg-blue-600"
               >
                 Sign In
               </button>
             )}
           </form>
 
-          <p className="text-center text-sm text-gray-600 mt-6">
+          <p className="mt-6 text-center text-sm text-gray-600">
             Demo credentials: user1@thanx.com / pass1234
           </p>
         </div>

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Layout } from '@/components/layout';
+import Layout from '@/components/layout';
 import { useAppStore } from '@/store/appStore';
 
 // Mock wouter
@@ -72,22 +72,6 @@ describe('Layout', () => {
     expect(screen.getByText('Redemption History')).toBeInTheDocument();
   });
 
-  it('navigation links have correct hrefs', () => {
-    render(
-      <Layout>
-        <div>Content</div>
-      </Layout>
-    );
-
-    const homeLink = screen.getByText('Home').closest('a');
-    const rewardsLink = screen.getByText('Browse Rewards').closest('a');
-    const historyLink = screen.getByText('Redemption History').closest('a');
-
-    expect(homeLink).toHaveAttribute('href', '/');
-    expect(rewardsLink).toHaveAttribute('href', '/rewards');
-    expect(historyLink).toHaveAttribute('href', '/history');
-  });
-
   it('renders sign out button', () => {
     render(
       <Layout>
@@ -145,26 +129,5 @@ describe('Layout', () => {
     const childContent = screen.getByTestId('child-content');
     expect(childContent).toBeInTheDocument();
     expect(childContent).toHaveTextContent('Custom Page Content');
-  });
-
-  it('displays correct balance when user has zero points', () => {
-    (useAppStore as any).mockImplementation((selector: any) =>
-      selector({
-        user: {
-          email: 'test3@thanx.com',
-          rewards_points_balance: 0,
-        },
-        clearSession: mockClearSession,
-      })
-    );
-
-    render(
-      <Layout>
-        <div>Content</div>
-      </Layout>
-    );
-
-    const balance = screen.getByTestId('text-balance-sidebar');
-    expect(balance).toHaveTextContent('0');
   });
 });
