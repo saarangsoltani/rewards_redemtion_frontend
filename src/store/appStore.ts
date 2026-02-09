@@ -1,34 +1,24 @@
 import { create } from 'zustand'
 import { persist } from "zustand/middleware"
-
-interface User {
-    email: string;
-    rewards_points_balance: string;
-}
-
-interface Reward {
-    id: number;
-    name: string;
-    description: string;
-    points_cost: number;
-    full_image_url: string;
-    image_url: string;
-}
-
+import { rewardsService, type Reward } from '@/services/rewardsService';
+import { type User } from "@/services/authService";
 interface AppState {
+    isLoading: boolean;
+    error: string | null;
     user: User | null;
     rewards: Reward[];
     setUser: (user: User) => void;
     clearSession: () => void;
 
-    setRewards: (rewards: Reward[]) => void;
+    fetchRewards: () => void;
 }
 
 export const useAppStore = create<AppState>()(
     persist(
-        (set) => ({
+        (set, get) => ({
+            isLoading: false,
+            error: null,
             user: null,
-
             rewards: [],
 
             setUser: (user) => {
@@ -40,8 +30,22 @@ export const useAppStore = create<AppState>()(
                 set({ user: null });
             },
 
+            fetchRewards: async () => {
+                // Cache check: Skip if we have already loaded the rewards
+                if (get().rewards.length > 0) return;
 
-            setRewards: (rewards) => set({ rewards }),
+                set({ isLoading: true, error: null });
+
+                try {
+                    const data = await rewardsService.fetchRewards();
+                    set({ rewards: data, isLoading: false });
+                } catch (err) {
+                    set({
+                        error: err instanceof Error ? err.message : 'An error occurrea while fetching available rewards',
+                        isLoading: false
+                    });
+                }
+            }
         }),
         {
             name: 'thanxrewards',

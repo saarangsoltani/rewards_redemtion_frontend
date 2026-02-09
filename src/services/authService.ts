@@ -5,6 +5,12 @@ interface LoginCredentials {
     password: string;
 }
 
+export interface User {
+    email: string;
+    rewards_points_balance: number;
+};
+
+
 export interface AuthResponse {
     token: string;
     user: {

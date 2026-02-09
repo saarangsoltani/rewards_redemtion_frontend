@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import Layout from '@/components/layout';
 import { useAppStore } from '@/store/appStore';
 
-// Mock wouter
 const mockNavigate = vi.fn();
 vi.mock('wouter', () => ({
   useLocation: () => ['/', mockNavigate],
@@ -15,7 +14,6 @@ vi.mock('wouter', () => ({
   ),
 }));
 
-// Mock the store
 vi.mock('@/store/appStore', () => ({
   useAppStore: vi.fn(),
 }));

@@ -30,7 +30,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <p className="text-3xl font-bold text-blue-600" data-testid="text-balance-sidebar">
               {user?.rewards_points_balance.toLocaleString()}
             </p>
-            <p className="mt-1 text-xs font-medium text-blue-600/70">Points available</p>
+            <p className="mt-1 text-xs font-medium text-blue-600/70">Points</p>
           </div>
         </div>
         <Nav />
