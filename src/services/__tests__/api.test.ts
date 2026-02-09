@@ -1,4 +1,3 @@
-// src/services/__tests__/api.test.ts
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { api } from '../api';
 

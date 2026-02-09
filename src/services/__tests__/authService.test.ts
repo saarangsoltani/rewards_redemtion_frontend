@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { authService } from '../authService';
 import { api } from '../api';
 
-// Mock the api module
 vi.mock('../api', () => ({
     api: {
         post: vi.fn(),
