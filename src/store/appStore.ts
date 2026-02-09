@@ -2,11 +2,20 @@ import { create } from 'zustand'
 import { persist } from "zustand/middleware"
 import { rewardsService, type Reward } from '@/services/rewardsService';
 import { type User } from "@/services/authService";
+
+export interface ToastMessage {
+    id: string;
+    message: string;
+}
+
 interface AppState {
-    isLoading: boolean;
-    error: string | null;
     user: User | null;
     rewards: Reward[];
+    isLoading: boolean;
+    error: string | null;
+    toastMessages: ToastMessage[];
+    showToast: (msg: string) => void;
+    hideToast: (id: string) => void;
     setUser: (user: User) => void;
     clearSession: () => void;
 
@@ -16,10 +25,12 @@ interface AppState {
 export const useAppStore = create<AppState>()(
     persist(
         (set, get) => ({
-            isLoading: false,
-            error: null,
             user: null,
             rewards: [],
+            isLoading: false,
+            error: null,
+            toastMessages: [],
+            isToastVisible: false,
 
             setUser: (user) => {
                 set({ user });
@@ -45,6 +56,17 @@ export const useAppStore = create<AppState>()(
                         isLoading: false
                     });
                 }
+            },
+            showToast: (message) => {
+                const id = crypto.randomUUID();
+                set((state) => ({
+                    toastMessages: [...state.toastMessages, { id, message }],
+                }));
+            },
+            hideToast: (id: string) => {
+                set((state) => {
+                    return { toastMessages: state.toastMessages.filter(t => t.id !== id) }
+                });
             }
         }),
         {

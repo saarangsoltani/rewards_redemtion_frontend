@@ -2,6 +2,7 @@ import { LogOut as LogoutIcon } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { useAppStore } from '@/store/appStore';
 import Nav from '@/components/nav';
+import Toast from '@/components/toast';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [, navigate] = useLocation();
@@ -47,6 +48,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-7xl flex-1 p-8 md:ml-64">{children}</main>
+      <Toast />
     </div>
   );
 }
