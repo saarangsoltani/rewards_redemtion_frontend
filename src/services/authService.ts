@@ -16,7 +16,7 @@ export interface AuthResponse {
     user: {
         id: string;
         email: string;
-        rewards_points_balance: string;
+        rewards_points_balance: number;
     };
 }
 

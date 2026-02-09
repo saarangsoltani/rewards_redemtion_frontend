@@ -1,20 +1,32 @@
 import { useAppStore } from '@/store/appStore';
-import { ArrowRight, Star, Clock, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Star, Clock } from 'lucide-react';
 import { Link } from 'wouter';
 import { useEffect, useMemo } from 'react';
 import Spinner from '@/components/spinner';
 import RewardCard from '@/components/rewardCard';
 import StatsCard from '@/components/statsCard';
+import type { Reward } from '@/services/rewardsService';
+import { useShallow } from 'zustand/react/shallow';
 
 export default function Home() {
-  const { rewards, user, isLoading, error, fetchRewards } = useAppStore();
+  const { rewards, user, error, isLoading, fetchRewards } = useAppStore(
+    useShallow((state) => ({
+      rewards: state.rewards,
+      user: state.user,
+      error: state.error,
+      isLoading: state.isLoading,
+      fetchRewards: state.fetchRewards,
+    }))
+  );
+
   const qualifiedRewardsCount: number = useMemo(() => {
     if (!user?.rewards_points_balance || user.rewards_points_balance == 0) return 0;
-    return rewards.filter((r) => r.points_cost <= user?.rewards_points_balance).length;
+    return rewards.filter((r: Reward) => r.points_cost <= user?.rewards_points_balance).length;
   }, [rewards, user?.rewards_points_balance]);
+
   useEffect(() => {
     fetchRewards();
-  }, []);
+  }, [fetchRewards]);
 
   if (isLoading) {
     return (
