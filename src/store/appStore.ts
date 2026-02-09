@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from "zustand/middleware"
 import { rewardsService, type Reward } from '@/services/rewardsService';
+import { redemptionService } from '@/services/redemptionService';
 import { type User } from "@/services/authService";
 
 export interface ToastMessage {
@@ -14,12 +15,14 @@ interface AppState {
     isLoading: boolean;
     error: string | null;
     toastMessages: ToastMessage[];
+
     showToast: (msg: string) => void;
     hideToast: (id: string) => void;
     setUser: (user: User) => void;
     clearSession: () => void;
 
-    fetchRewards: () => void;
+    fetchRewards: () => Promise<void>;
+    redeemPoints: (rewardId: number) => Promise<void>;
 }
 
 export const useAppStore = create<AppState>()(
@@ -52,9 +55,28 @@ export const useAppStore = create<AppState>()(
                     set({ rewards: data, isLoading: false });
                 } catch (err) {
                     set({
-                        error: err instanceof Error ? err.message : 'An error occurrea while fetching available rewards',
+                        error: err instanceof Error ? err.message : 'An error occured while fetching available rewards',
                         isLoading: false
                     });
+                }
+            },
+            redeemPoints: async (rewardId) => {
+                try {
+                    const response = await redemptionService.redeem(rewardId);
+                    const updatedBalance = response.data.user.rewards_points_balance;
+                    const currentUser = get().user;
+
+                    if (currentUser) {
+                        set({
+                            user: { ...currentUser, rewards_points_balance: updatedBalance },
+                        });
+                    } else {
+                    }
+                } catch (err) {
+                    set({
+                        error: err instanceof Error ? err.message : 'An error occurred while redeeming reward',
+                    });
+                    throw err;
                 }
             },
             showToast: (message) => {

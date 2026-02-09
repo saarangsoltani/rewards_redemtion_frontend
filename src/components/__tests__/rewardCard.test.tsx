@@ -18,10 +18,12 @@ describe('RewardCard', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    // Default mock setup
-    mockUseAppStore.mockReturnValue({
-      user: userFixture,
-    });
+    mockUseAppStore.mockImplementation((selector) =>
+      selector({
+        user: { ...userFixture },
+        showToast: vi.fn(),
+      })
+    );
   });
 
   describe('rendering', () => {
@@ -57,9 +59,12 @@ describe('RewardCard', () => {
 
   describe('button state - user can afford', () => {
     beforeEach(() => {
-      mockUseAppStore.mockReturnValue({
-        user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost + 1 },
-      });
+      mockUseAppStore.mockImplementation((selector) =>
+        selector({
+          user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost + 1 },
+          showToast: vi.fn(),
+        })
+      );
     });
 
     it('enables the redeem button when user has enough points', () => {
@@ -90,9 +95,12 @@ describe('RewardCard', () => {
 
   describe('button state - user cannot afford', () => {
     beforeEach(() => {
-      mockUseAppStore.mockReturnValue({
-        user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost - 1 },
-      });
+      mockUseAppStore.mockImplementation((selector) =>
+        selector({
+          user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost - 1 },
+          showToast: vi.fn(),
+        })
+      );
     });
 
     it('disables the redeem button when user does not have enough points', () => {
@@ -110,9 +118,13 @@ describe('RewardCard', () => {
     });
 
     it('handles exactly matching point cost', () => {
-      mockUseAppStore.mockReturnValue({
-        user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost },
-      });
+      mockUseAppStore.mockImplementation((selector) =>
+        selector({
+          user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost },
+          rewards_points_balance: rewardFixture.points_cost,
+          showToast: vi.fn(),
+        })
+      );
 
       render(<RewardCard reward={rewardFixture} />);
 
@@ -124,9 +136,12 @@ describe('RewardCard', () => {
 
   describe.skip('button click handler', () => {
     beforeEach(() => {
-      mockUseAppStore.mockReturnValue({
-        user: userFixture,
-      });
+      mockUseAppStore.mockImplementation((selector) =>
+        selector({
+          user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost },
+          showToast: vi.fn(),
+        })
+      );
     });
 
     it('calls handleRedeem when button is clicked', async () => {
@@ -144,9 +159,12 @@ describe('RewardCard', () => {
     });
 
     it('does not call handler when button is disabled', async () => {
-      mockUseAppStore.mockReturnValue({
-        user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost - 1 },
-      });
+      mockUseAppStore.mockImplementation((selector) =>
+        selector({
+          user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost },
+          showToast: vi.fn(),
+        })
+      );
 
       const testerUser = userEvent.setup();
       const consoleSpy = vi.spyOn(console, 'log');
