@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useAppStore, type ToastMessage } from '@/store/appStore';
+import { CircleCheck } from 'lucide-react';
 
 export default function ToastContainer() {
-  const { toastMessages } = useAppStore();
+  const toastMessages = useAppStore((state) => state.toastMessages);
 
   return (
     <div className="fixed top-5 right-5 z-50 flex w-80 flex-col gap-3">
@@ -14,10 +15,10 @@ export default function ToastContainer() {
 }
 
 const ToastItem = ({ toast }: { toast: ToastMessage }) => {
-  const { hideToast } = useAppStore();
+  const hideToast = useAppStore((state) => state.hideToast);
 
   useEffect(() => {
-    const timer = setTimeout(closeHandler, 3000);
+    const timer = setTimeout(closeHandler, 15000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -27,13 +28,11 @@ const ToastItem = ({ toast }: { toast: ToastMessage }) => {
   return (
     <div
       role="alert"
-      className="animate-in fade-in slide-in-from-right-4 flex items-center gap-3 rounded-xl border border-zinc-100 bg-white p-4 shadow-2xl"
+      className="animate-in fade-in slide-in-from-right-4 flex items-center gap-3 rounded-xl border border-zinc-100 bg-white p-4 shadow-2xl duration-[2000ms] ease-out"
     >
       {/* Icon */}
-      <div className="flex size-5 items-center justify-center rounded-full bg-emerald-500">
-        <svg className="size-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-        </svg>
+      <div className="flex size-5 items-center justify-center text-green-600">
+        <CircleCheck size={20} />
       </div>
 
       <span className="text-sm font-medium text-zinc-800">{toast.message}</span>
