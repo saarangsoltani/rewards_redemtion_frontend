@@ -25,15 +25,17 @@ describe('Layout', () => {
     vi.clearAllMocks();
 
     // Default mock store state
-    (useAppStore as any).mockImplementation((selector: any) =>
-      selector({
+    (useAppStore as any).mockImplementation((selector?: any) => {
+      const state = {
         user: {
           email: 'test1@thanx.com',
           rewards_points_balance: 1500,
         },
         clearSession: mockClearSession,
-      })
-    );
+        toastMessages: [],
+      };
+      return selector ? selector(state) : state;
+    });
   });
 
   it('renders the layout with sidebar and children', () => {
@@ -97,15 +99,18 @@ describe('Layout', () => {
   });
 
   it('formats balance with commas for large numbers', () => {
-    (useAppStore as any).mockImplementation((selector: any) =>
-      selector({
+    (useAppStore as any).mockImplementation((selector?: any) => {
+      const state = {
         user: {
           email: 'test2@thanx.com',
           rewards_points_balance: 123456,
         },
         clearSession: mockClearSession,
-      })
-    );
+        toastMessages: [],
+      };
+
+      return selector ? selector(state) : state;
+    });
 
     render(
       <Layout>

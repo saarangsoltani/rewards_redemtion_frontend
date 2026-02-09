@@ -3,16 +3,24 @@ import { useLocation } from 'wouter';
 import { useAppStore } from '@/store/appStore';
 import Nav from '@/components/nav';
 import Toast from '@/components/toast';
+import { useEffect, useState } from 'react';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [, navigate] = useLocation();
-  const user = useAppStore((state) => state.user);
+  const [animatePointsBalance, setAnimatePointsBalance] = useState(false);
+  const userRewardsPointsBalance = useAppStore((state) => state.user?.rewards_points_balance);
   const clearSession = useAppStore((state) => state.clearSession);
 
   const logoutHandler = () => {
     clearSession();
     navigate('/login');
   };
+
+  useEffect(() => {
+    setAnimatePointsBalance(true);
+    const timer = setTimeout(() => setAnimatePointsBalance(false), 300);
+    return () => clearTimeout(timer);
+  }, [userRewardsPointsBalance]);
 
   return (
     <div className="flex min-h-screen bg-gray-50 font-sans">
@@ -28,8 +36,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-center">
             <p className="mb-1 text-sm font-medium text-gray-600">Your Balance</p>
-            <p className="text-3xl font-bold text-blue-600" data-testid="text-balance-sidebar">
-              {user?.rewards_points_balance.toLocaleString()}
+            <p
+              className={`text-4xl font-bold transition-all duration-300 ${
+                animatePointsBalance
+                  ? 'scale-150 text-red-500 drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]'
+                  : 'scale-100 text-blue-600'
+              }`}
+              data-testid="text-balance-sidebar"
+            >
+              {userRewardsPointsBalance?.toLocaleString()}
             </p>
             <p className="mt-1 text-xs font-medium text-blue-600/70">Points</p>
           </div>
