@@ -1,4 +1,5 @@
 import { api } from './api';
+import type { Reward } from './rewardsService';
 
 export interface Redemption {
     id: number;
@@ -7,6 +8,8 @@ export interface Redemption {
     points_consumed: number;
     created_at: string;
     updated_at: string;
+    redeemed_at: string;
+    reward: Reward
 }
 
 export interface RedeemResponse {
@@ -20,6 +23,9 @@ export interface RedeemResponse {
     message: string;
 }
 
+type RedemptionHistoryResponse = Redemption[];
+
 export const redemptionService = {
     redeem: (reward_id: number) => api.post<RedeemResponse>('/redemptions', { reward_id }),
+    fetchHistory: () => api.get<RedemptionHistoryResponse>('/redemptions')
 };

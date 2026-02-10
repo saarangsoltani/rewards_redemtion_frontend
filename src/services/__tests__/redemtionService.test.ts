@@ -6,6 +6,7 @@ import { redemptions } from '../../test/fixtures';
 vi.mock('../api', () => ({
     api: {
         post: vi.fn(),
+        get: vi.fn(),
     },
 }));
 const redempResponse: RedeemResponse = {
@@ -54,6 +55,40 @@ describe('redemptionService', () => {
             (api.post as any).mockRejectedValueOnce(new Error('Network error'));
 
             await expect(redemptionService.redeem(2)).rejects.toThrow('Network error');
+        });
+    });
+
+    describe('fetchHistory', () => {
+        it('calls api.get with correct endpoint', async () => {
+            (api.get as any).mockResolvedValueOnce(redemptions);
+
+            const result = await redemptionService.fetchHistory();
+
+            expect(api.get).toHaveBeenCalledWith('/redemptions');
+            expect(result).toEqual(redemptions);
+        });
+
+        it('returns redemptions list on success', async () => {
+            (api.get as any).mockResolvedValueOnce(redemptions);
+
+            const result = await redemptionService.fetchHistory();
+
+            expect(result).toEqual(redemptions);
+        });
+
+        it('throws error when request fails', async () => {
+            const error = new Error('HTTP error! status: 500');
+            (api.get as any).mockRejectedValueOnce(error);
+
+            await expect(redemptionService.fetchHistory()).rejects.toThrow(
+                'HTTP error! status: 500'
+            );
+        });
+
+        it('handles network errors', async () => {
+            (api.get as any).mockRejectedValueOnce(new Error('Network error'));
+
+            await expect(redemptionService.fetchHistory()).rejects.toThrow('Network error');
         });
     });
 });
