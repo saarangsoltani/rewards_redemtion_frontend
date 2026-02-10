@@ -59,9 +59,9 @@ export default function RewardCard({ reward }: RewardCardProps) {
           {
             <button
               onClick={handleRedeem}
-              disabled={!canAfford || isRedeeming}
+              disabled={!canAfford || isRedeeming || !reward.available}
               className={`relative overflow-hidden rounded-xl px-6 py-2.5 text-sm font-bold transition-all duration-200 ${
-                canAfford
+                canAfford && reward.available
                   ? 'cursor-pointer bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-700 active:scale-95'
                   : 'cursor-not-allowed bg-gray-200 text-gray-400 opacity-50'
               }`}
@@ -73,6 +73,8 @@ export default function RewardCard({ reward }: RewardCardProps) {
                     <Spinner size="sm" />
                     <span>Processing</span>
                   </>
+                ) : !reward.available ? (
+                  'Out of stock'
                 ) : canAfford ? (
                   <span>Redeem</span>
                 ) : (

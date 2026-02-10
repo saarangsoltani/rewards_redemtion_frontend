@@ -93,6 +93,25 @@ describe('RewardCard', () => {
     });
   });
 
+  describe('button state - out of stock', () => {
+    it('disables button and shows "Out of stock" when reward is unavailable', () => {
+      mockUseAppStore.mockImplementation((selector) =>
+        selector({
+          user: { ...userFixture, rewards_points_balance: rewardFixture.points_cost + 10 },
+          showToast: vi.fn(),
+        })
+      );
+
+      const outOfStockReward: Reward = { ...rewardFixture, available: false };
+
+      render(<RewardCard reward={outOfStockReward} />);
+
+      const button = screen.getByTestId('redeem-button');
+      expect(button).toBeDisabled();
+      expect(button).toHaveTextContent('Out of stock');
+    });
+  });
+
   describe('button state - user cannot afford', () => {
     beforeEach(() => {
       mockUseAppStore.mockImplementation((selector) =>
