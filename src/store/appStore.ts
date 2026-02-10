@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 import { persist } from "zustand/middleware"
 import { rewardsService, type Reward } from '@/services/rewardsService';
-import { redemptionService } from '@/services/redemptionService';
+import { redemptionService, type Redemption } from '@/services/redemptionService';
 import { type User } from "@/services/authService";
+import { redemptions } from '@/test/fixtures';
 
 export interface ToastMessage {
     id: string;
@@ -12,6 +13,7 @@ export interface ToastMessage {
 interface AppState {
     user: User | null;
     rewards: Reward[];
+    redemptions: Redemption[];
     isLoading: boolean;
     error: string | null;
     toastMessages: ToastMessage[];
@@ -23,6 +25,7 @@ interface AppState {
 
     fetchRewards: () => Promise<void>;
     redeemPoints: (rewardId: number) => Promise<void>;
+    fetchRedemptionHistory: () => Promise<void>;
 }
 
 export const useAppStore = create<AppState>()(
@@ -30,6 +33,7 @@ export const useAppStore = create<AppState>()(
         (set, get) => ({
             user: null,
             rewards: [],
+            redemptions: [],
             isLoading: false,
             error: null,
             toastMessages: [],
@@ -77,6 +81,18 @@ export const useAppStore = create<AppState>()(
                         error: err instanceof Error ? err.message : 'An error occurred while redeeming reward',
                     });
                     throw err;
+                }
+            },
+            fetchRedemptionHistory: async () => {
+                set({ isLoading: true, error: null });
+                try {
+                    const response = await redemptionService.fetchHistory();
+                    set({ redemptions: response, isLoading: false });
+                } catch (err) {
+                    set({
+                        error: err instanceof Error ? err.message : 'An error occured while fetching available rewards',
+                        isLoading: false
+                    });
                 }
             },
             showToast: (message) => {

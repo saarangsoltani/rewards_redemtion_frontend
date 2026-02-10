@@ -17,6 +17,15 @@ export const rewards: Reward[] = [
         available: true,
         image_url_full: 'https://example.com/images/reward.png',
         image_url: '/images/reward.png',
+    }, {
+        id: 2,
+        name: 'Reward 2',
+        description: 'Another test reward',
+        points_cost: 200,
+        qty_available: 3,
+        available: true,
+        image_url_full: 'https://example.com/images/reward.png',
+        image_url: '/images/reward.png',
     },
 ];
 
@@ -26,7 +35,19 @@ export const redemptions: Redemption[] = [
         user_id: 1,
         reward_id: 1,
         points_consumed: 50,
-        created_at: '2024-01-01T00:00:00Z',
-        updated_at: '2024-01-01T00:00:00Z',
+        redeemed_at: '2 hours ago',
+        created_at: '2026-02-10T21:03:11.475Z',
+        updated_at: '2026-02-10T21:03:11.475Z',
+        reward: rewards[0],
+    },
+    {
+        id: 12,
+        user_id: 1,
+        reward_id: 2,
+        points_consumed: 200,
+        redeemed_at: '3 hours ago',
+        created_at: '2026-02-10T21:02:11.475Z',
+        updated_at: '2026-02-10T21:02:11.475Z',
+        reward: rewards[1],
     }
 ]
