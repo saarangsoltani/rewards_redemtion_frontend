@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-gray-50 font-sans">
       {/* Sidebar */}
       <aside className="fixed z-10 flex hidden h-full w-64 flex-col border-r border-gray-200 bg-white md:flex">
-        <div className="p-8 pb-4">
+        <div className="p-7 pb-4">
           <div className="mb-8 flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500 text-lg font-bold text-white">
               T

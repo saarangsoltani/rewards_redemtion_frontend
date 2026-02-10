@@ -6,6 +6,7 @@ import Spinner from '@/components/spinner';
 import RewardCard from '@/components/rewardCard';
 
 import { useState } from 'react';
+import Header from '@/components/header';
 export default function Home() {
   const { rewards, user, error, isLoading, fetchRewards } = useAppStore(
     useShallow((state) => ({
@@ -46,13 +47,10 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-12">
-      <header>
-        <h1 className="mb-2 text-3xl font-bold text-gray-900">Welcome back!</h1>
-        <p className="text-gray-600">
-          Explore a wide range of rewards and redeem the ones your points qualify for. Rewards that
-          need more points will be unavailable until you earn more.
-        </p>
-      </header>
+      <Header
+        heading="Explore a wide range of rewards and redeem the ones your points qualify for. Rewards that
+          need more points will be unavailable until you earn more."
+      />
 
       <section>
         <div className="mb-6 flex items-center justify-between">

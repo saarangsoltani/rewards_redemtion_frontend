@@ -7,6 +7,7 @@ import RewardCard from '@/components/rewardCard';
 import StatsCard from '@/components/statsCard';
 import type { Reward } from '@/services/rewardsService';
 import { useShallow } from 'zustand/react/shallow';
+import Header from '@/components/header';
 
 export default function Home() {
   const { rewards, user, error, isLoading, fetchRewards } = useAppStore(
@@ -44,10 +45,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-12">
-      <header>
-        <h1 className="mb-2 text-3xl font-bold text-gray-900">Welcome back!</h1>
-        <p className="text-gray-600">Here's an overview of your rewards and activity.</p>
-      </header>
+      <Header heading="Here's an overview of your rewards and activity." />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <StatsCard
