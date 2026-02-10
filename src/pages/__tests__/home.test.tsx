@@ -20,14 +20,6 @@ vi.mock('@/components/rewardCard', () => ({
   ),
 }));
 
-vi.mock('@/components/statsCard', () => ({
-  default: (props: { title: string; value: string | number }) => (
-    <div data-testid="stats-card">
-      {props.title}: {props.value}
-    </div>
-  ),
-}));
-
 vi.mock('wouter', () => ({
   Link: ({ href, className, children }: any) => (
     <a href={href} className={className}>
@@ -73,21 +65,21 @@ describe('Home page', () => {
 
   it('renders stats summaries', () => {
     const rewards = [
-      { ...rewardsFixture[0], id: 1, points_cost: 25, name: 'Reward 1' },
+      { ...rewardsFixture[0], id: 1, points_cost: 25, name: 'Reward 1', available: false },
       { ...rewardsFixture[0], id: 2, points_cost: 75, name: 'Reward 2' },
       { ...rewardsFixture[0], id: 3, points_cost: 200, name: 'Reward 3' },
     ];
     mockUseAppStore.mockReturnValue(
       createMockStore({
         rewards,
-        user: { ...userFixture, rewards_points_balance: 100 },
+        user: { ...userFixture, rewards_points_balance: 200 },
       })
     );
 
     render(<Home />);
 
-    expect(screen.getByText('Current Balance: 100')).toBeInTheDocument();
-    expect(screen.getByText('Rewards you qualify to redeem: 2 Rewards')).toBeInTheDocument();
+    expect(screen.getByTestId('stats-available-rewards')).toHaveTextContent('2');
+    expect(screen.getByTestId('stats-current-balance')).toHaveTextContent('200');
   });
 
   it('renders featured rewards', () => {

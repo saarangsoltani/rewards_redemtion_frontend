@@ -8,6 +8,7 @@ interface StatsCardProps {
   value: string | number;
   subtitle?: string;
   subtitleHighlight?: string;
+  testId: string;
 }
 
 export default function StatsCard({
@@ -18,6 +19,7 @@ export default function StatsCard({
   value,
   subtitle,
   subtitleHighlight,
+  testId,
 }: StatsCardProps) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -27,7 +29,9 @@ export default function StatsCard({
         </div>
         <div>
           <p className="text-sm font-medium text-gray-500">{title}</p>
-          <h3 className="text-2xl font-bold">{value}</h3>
+          <h3 className="text-2xl font-bold" data-testid={testId}>
+            {value}
+          </h3>
         </div>
       </div>
       {subtitle && (

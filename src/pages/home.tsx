@@ -22,7 +22,9 @@ export default function Home() {
 
   const qualifiedRewardsCount: number = useMemo(() => {
     if (!user?.rewards_points_balance || user.rewards_points_balance == 0) return 0;
-    return rewards.filter((r: Reward) => r.points_cost <= user?.rewards_points_balance).length;
+    return rewards.filter(
+      (r: Reward) => r.available && r.points_cost <= user?.rewards_points_balance
+    ).length;
   }, [rewards, user?.rewards_points_balance]);
 
   useEffect(() => {
@@ -56,15 +58,17 @@ export default function Home() {
           value={user?.rewards_points_balance || 0}
           subtitle="points earned this week"
           subtitleHighlight="+150"
+          testId="stats-current-balance"
         />
 
         <StatsCard
           icon={Clock}
           iconBgColor="bg-orange-100"
           iconTextColor="text-orange-600"
-          title="Rewards you qualify to redeem"
+          title="Available rewards"
           value={`${qualifiedRewardsCount} Rewards`}
-          subtitle="Next tier: Gold Member"
+          subtitle={`${qualifiedRewardsCount == rewards.length ? 'All rewards are available to you' : `${rewards.length - qualifiedRewardsCount} reward(s) unavailable to you`}`}
+          testId="stats-available-rewards"
         />
 
         <div className="rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 p-6 text-white shadow-lg shadow-purple-500/20">

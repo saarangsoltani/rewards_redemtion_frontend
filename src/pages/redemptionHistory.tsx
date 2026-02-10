@@ -32,14 +32,6 @@ export default function RedemptionHistory() {
     fetchRedemptionHistory();
   }, [fetchRedemptionHistory]);
 
-  if (isLoading) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Spinner size="lg" centered={true} />
-      </div>
-    );
-  }
-
   if (error) {
     return (
       <div className="flex h-screen items-center justify-center text-red-500">Error: {error}</div>
@@ -55,6 +47,11 @@ export default function RedemptionHistory() {
       />
 
       <section>
+        {isLoading && (
+          <div className="flex h-screen items-center justify-center">
+            <Spinner size="lg" centered={true} />
+          </div>
+        )}
         <div className="overflow-x-auto">
           <div className="mb-6 flex flex-wrap gap-4">
             <div className="flex-1 rounded-lg bg-white p-4 shadow">
@@ -81,10 +78,7 @@ export default function RedemptionHistory() {
                 <CalendarClock className="mr-2 size-7 text-green-500" />
                 Last Redeemed:
               </p>
-              <p
-                className="text-2xl font-bold text-green-600"
-                data-testid="most-recent-redemption"
-              >
+              <p className="text-2xl font-bold text-green-600" data-testid="most-recent-redemption">
                 {mostRecentRedemption}
               </p>
             </div>
