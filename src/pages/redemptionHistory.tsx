@@ -113,7 +113,7 @@ export default function RedemptionHistory() {
                   >
                     <td className="border-t border-gray-200 px-4 py-3">
                       <img
-                        src={`http://localhost:3000/${redemption.reward.image_url}`}
+                        src={redemption.reward.image_url_full}
                         alt="Reward"
                         className="h-20 w-20 rounded-full object-contain"
                       />

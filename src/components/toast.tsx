@@ -18,7 +18,7 @@ const ToastItem = ({ toast }: { toast: ToastMessage }) => {
   const hideToast = useAppStore((state) => state.hideToast);
 
   useEffect(() => {
-    const timer = setTimeout(closeHandler, 15000);
+    const timer = setTimeout(closeHandler, 3000);
     return () => clearTimeout(timer);
   }, []);
 

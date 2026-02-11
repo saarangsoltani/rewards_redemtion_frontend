@@ -55,7 +55,7 @@ export default function Home() {
           iconBgColor="bg-purple-100"
           iconTextColor="text-purple-600"
           title="Current Balance"
-          value={user?.rewards_points_balance || 0}
+          value={user?.rewards_points_balance.toLocaleString() || 0}
           subtitle="points earned this week"
           subtitleHighlight="+150"
           testId="stats-current-balance"
