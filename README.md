@@ -15,6 +15,7 @@ Password: `pass1234`
 - Login/Logout (with JWT token for auth)
 - View current reward points for the current user
 - Browse available rewards (with UI filters to hide Out Of Stock + unaffordable rewards)
+- Cache fetched rewards in store to avoid refetching
 - Redeem rewards using points (with a toast notification on success)
 - See a history of reward redemptions (with stats at the top showing Total Rewards Redeemed, Total Points Spent etc)
 

@@ -32,6 +32,13 @@ export default function RedemptionHistory() {
     fetchRedemptionHistory();
   }, [fetchRedemptionHistory]);
 
+  if (isLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Spinner size="lg" centered={true} />
+      </div>
+    );
+  }
   if (error) {
     return (
       <div className="flex h-screen items-center justify-center text-red-500">Error: {error}</div>
@@ -47,11 +54,6 @@ export default function RedemptionHistory() {
       />
 
       <section>
-        {isLoading && (
-          <div className="flex h-screen items-center justify-center">
-            <Spinner size="lg" centered={true} />
-          </div>
-        )}
         <div className="overflow-x-auto">
           <div className="mb-6 flex flex-wrap gap-4">
             <div className="flex-1 rounded-lg bg-white p-4 shadow">
