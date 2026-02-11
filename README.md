@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# Rewards Redemption App (Frontend)
+Coding challenge implementation for a basic rewards redemption app using Ruby on Rails and React+TS.
+Backend is not included in this repository. To see the backend repository visit [rewards_redemtion_backend](https://github.com/saarangsoltani/rewards_redemption_backend/).
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+To facilitate testing, the Rails API is now hosted on AWS EC2, with the React frontend served via S3. I’ve configured CloudFront as the single entry point: requests for /api and /images are routed to the EC2 instance, while all other traffic goes to S3. Note that caching is currently disabled across all origins for real-time testing.
 
-Currently, two official plugins are available:
+Access Link: https://d1x8219vfkxfve.cloudfront.net/rewards
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Test Credentials: If a user runs out of points, please switch to another account:
 
-## React Compiler
+Login emails: `user1@thanx.com`, `user2@thanx.com`, `user3@thanx.com`  
+Password: `pass1234`  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Summary of frontend features
+- Login/Logout (with JWT token for auth)
+- View current reward points for the current user
+- Browse available rewards (with UI filters to hide Out Of Stock + unaffordable rewards)
+- Redeem rewards using points (with a toast notification on success)
+- See a history of reward redemptions (with stats at the top showing Total Rewards Redeemed, Total Points Spent etc)
 
-## Expanding the ESLint configuration
+## Auth & Session Flow
+- **Sign in:** The frontend sends credentials to the backend (e.g. `POST /auth/login`) and receives a token + user payload.
+- **Token storage:** The auth token is stored in `localStorage` under `thanxrewards_token`.
+- **Security note:** In a production app, JWTs should be stored in an HTTP-only cookie; In this project I used `localStorage` for simplicity.
+- **Authenticated requests:** `src/services/api.ts` automatically adds `Authorization: Bearer <token>` if the token exists.
+- **Sign out:** `clearSession` in `src/store/appStore.ts` removes the token from `localStorage` and clears the user from state, then redirects to `/login`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack and used packages
+**App**
+- `react 19.2` - ui framework
+- `Typescript`- static typing
+- `tailwindcss` — styling
+- `wouter` — client-side routing
+- `zustand` — state management
+- `lucide-react` — icons
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Tests**
+- `vitest` — test runner
+- `testing-library/react` — component testing utilities
+- `testing-library/user-event` — user interaction helpers
+- `testing-library/jest-dom` — DOM matchers
+- `jsdom` — DOM environment for tests
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Setup & Run Locally
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure and key files (Services, store, main components etc)
 ```
+src/
+  components/         Reusable UI components
+  pages/              Route-level pages
+  services/           API clients for backend endpoints
+  store/              Zustand store (app state)
+  test/               Test fixtures
+```
+- `src/store/appStore.ts` — Global Zustand store to user, rewards, redemptions, and related actions.
+- `src/services/api.ts` — API wrapper for GET/POST requests.
+- `src/services/rewardsService.ts` — Rewards API client.
+- `src/services/redemptionService.ts` — Redemptions API client (redeem + history).
+- `src/pages/home.tsx` — Home page.
+- `src/pages/rewards.tsx` — Rewards browsing and redemption UI.
+- `src/pages/redemptionHistory.tsx` — Redemption history table and summary stats.
+- `src/components/rewardCard.tsx` — Reward card UI and redeem handler.
+- `src/components/layout.tsx` — App shell with sidebar and main.
+
+
+## AI Usage
+AI assistance was used for development support when writing tests and documentation drafting/refinement. No AI-generated code was accepted without review and manual adjustments.
