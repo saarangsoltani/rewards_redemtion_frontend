@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import { useAppStore, type ToastMessage } from '@/store/appStore';
 import { CircleCheck } from 'lucide-react';
 
@@ -17,14 +17,15 @@ export default function ToastContainer() {
 const ToastItem = ({ toast }: { toast: ToastMessage }) => {
   const hideToast = useAppStore((state) => state.hideToast);
 
+  const closeHandler = useCallback(() => {
+    hideToast(toast.id);
+  }, [hideToast, toast.id]);
+
   useEffect(() => {
     const timer = setTimeout(closeHandler, 3000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [closeHandler]);
 
-  const closeHandler = () => {
-    hideToast(toast.id);
-  };
   return (
     <div
       role="alert"

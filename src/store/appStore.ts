@@ -3,7 +3,6 @@ import { persist } from "zustand/middleware"
 import { rewardsService, type Reward } from '@/services/rewardsService';
 import { redemptionService, type Redemption } from '@/services/redemptionService';
 import { type User } from "@/services/authService";
-import { redemptions } from '@/test/fixtures';
 
 export interface ToastMessage {
     id: string;
@@ -37,7 +36,6 @@ export const useAppStore = create<AppState>()(
             isLoading: false,
             error: null,
             toastMessages: [],
-            isToastVisible: false,
 
             setUser: (user) => {
                 set({ user });
@@ -74,7 +72,6 @@ export const useAppStore = create<AppState>()(
                         set({
                             user: { ...currentUser, rewards_points_balance: updatedBalance },
                         });
-                    } else {
                     }
                 } catch (err) {
                     set({

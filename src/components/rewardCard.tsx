@@ -26,7 +26,7 @@ export default function RewardCard({ reward }: RewardCardProps) {
       showToast(
         `🎉 You’ve successfully redeemed '${reward.name}' for ${reward.points_cost} points!`
       );
-    } catch (err) {
+    } catch {
       showToast(`🚫 an error occured while redeeming reward`);
     } finally {
       setIsRedeeming(false);

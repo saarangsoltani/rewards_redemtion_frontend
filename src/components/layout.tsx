@@ -3,7 +3,7 @@ import { useLocation } from 'wouter';
 import { useAppStore } from '@/store/appStore';
 import Nav from '@/components/nav';
 import Toast from '@/components/toast';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [, navigate] = useLocation();
@@ -11,15 +11,30 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const userRewardsPointsBalance = useAppStore((state) => state.user?.rewards_points_balance);
   const clearSession = useAppStore((state) => state.clearSession);
 
+  const isInitialMount = useRef(true);
+
   const logoutHandler = () => {
     clearSession();
     navigate('/login');
   };
 
   useEffect(() => {
-    setAnimatePointsBalance(true);
-    const timer = setTimeout(() => setAnimatePointsBalance(false), 300);
-    return () => clearTimeout(timer);
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+    }
+
+    const animationStartTimer = setTimeout(() => {
+      setAnimatePointsBalance(true);
+    }, 0);
+
+    const animationEndTimer = setTimeout(() => {
+      setAnimatePointsBalance(false);
+    }, 300);
+
+    return () => {
+      clearTimeout(animationStartTimer);
+      clearTimeout(animationEndTimer);
+    };
   }, [userRewardsPointsBalance]);
 
   return (
